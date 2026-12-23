@@ -1,0 +1,349 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newtheorem{thm}{Theorem}
+\title[Euclidean profiles for problem 939]{Euclidean contact profiles in degree at most eight\\for Erd\H{o}s problem 939}
+\author{Tony Montero Canete}
+\date{23 December 2026. Research draft for external review}
+\begin{document}
+\begin{abstract}
+We classify low-degree rational parametrizations with Euclidean contact
+profile for sums of three 5-full numbers. A single sextic identity survives.
+It has a rational model despite an irrational cross-ratio among its six
+distinct roots. Every rational specialization with all entries nonzero
+fails at the prime 2. This is a partial result with an exact computational
+component. It leaves unrestricted finiteness open.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+An integer is 5-full if each prime divisor occurs with exponent at least
+five. Problem 939 asks, in particular, about finiteness for
+$a+b+c=d$ with positive 5-full entries and $\gcd(a,b,c)=1$.
+Consider four nonzero binary forms $F_i$ over $\Q$ of the same degree
+$n\ge1$, with no common projective zero, satisfying $\sum_i F_i=0$
+without a vanishing proper subsum. A positive solution on their image has
+primitive signed coordinates proportional to $(a,b,c,-d)$, up to permutation.
+
+For a geometric point $p$ of $\PP^1$ at which one or more forms vanish,
+let $m(p)$ be the minimum \emph{positive} order of vanishing there.
+Its threshold is $\lceil5/m(p)\rceil$. A point is exceptional if its
+threshold exceeds one. We call the profile E3 if the exceptional thresholds
+are $(3,3,3)$, and E4 if they are $(2,2,2,2)$, as in \cite{jung}.
+Equivalently, E3 has three exceptional points of minimum order 2, and
+E4 has four of minimum order 3 or 4. In either case the sum over exceptional
+points of one minus the reciprocal threshold is two. Roots of the forms
+may be algebraic, and we allow two forms to vanish at the same point.
+
+\begin{thm}\label{main}
+For E3 or E4 with $n\le8$, up to a common scalar, permutation, and a
+rational change of variables, the only identity is
+\begin{equation}\label{eq:id}
+(X^2+XY-Y^2)^3+(X^2-XY-Y^2)^3+2Y^6-2X^6=0 .
+\end{equation}
+Its profile is E4. No point of $\PP^1(\Q)$ gives a primitive quadruple
+of nonzero 5-full entries.
+\end{thm}
+
+Manji-Jung \cite[section on spherical and Euclidean profiles]{jung}
+reports modular searches with at most three root incidences outside
+the exceptional set. Our argument includes the four-incidence patterns in
+this degree range and uses exact characteristic-zero calculations.
+The E4 sextic displayed there is reported to admit no rational model
+on the basis of its cross-ratio. In fact, with
+$\phi=(1+\sqrt5)/2$, setting $X=t-\sqrt5$ and $Y=\phi(t+\sqrt5)$
+in \eqref{eq:id} and multiplying by $-1/2$ gives precisely that identity,
+since the two quadratic forms become $-10\phi(t+1)$ and $-2\phi t(t+5)$.
+In the original coordinate the exceptional points
+are $0,-1,-5,\infty$. The irrational cross-ratio
+$[\infty,-1;0,\sqrt5]=1+\sqrt5$ uses an additional root.
+Rational coefficients allow conjugate pairs of exceptional roots.
+
+The arithmetic assertion follows at once from \eqref{eq:id}.
+For coprime integers $X,Y$, both quadratics are odd. The gcd of
+$2X^6$ and $2Y^6$ is 2, so the four values are already primitive.
+At least one of $2X^6,2Y^6$ has 2-adic valuation one.
+
+\section{Reducing to a finite list}
+
+The forms span a space of dimension three. Indeed, dimension one
+contradicts the absence of a common zero. In dimension two, take a basis
+of the span. The associated degree $n$ map to $\PP^1$ has at least three
+distinct fibers among the zero divisors of the forms, since a relation
+using only two proportionality classes splits. Choose three such fibers.
+The number of distinct points in their union is at least $n+2$ by
+Riemann--Hurwitz. Each exceptional point in that union increases the
+bound $3n/5$ on this count by at most $1-2/5$ in E3 or $1-3/5$ in E4.
+Thus the count is at most $3n/5+9/5$ or $3n/5+8/5$, a contradiction.
+In dimension three every triple is independent by the given relation.
+
+The Wronskian of a basis is a nonzero section of degree $3n-6$.
+In a local coordinate take the determinant of derivatives of orders
+$0,1,2$ of the three locally trivialized sections. A change of frame
+contributes a cube, and a change of coordinate contributes the third
+power of the derivative, giving the asserted degree. Nonvanishing follows
+by choosing a basis with distinct leading orders and using the Vandermonde
+determinant in characteristic zero.
+
+Only one or two forms vanish at a point of the union of the zero sets.
+A single order $h$ contributes at least $h-2$ to the order of the
+Wronskian. Two orders $h,k$ contribute at least $h+k-3$ by using a basis
+containing both forms. If $h=k$, subtract a suitable multiple of one
+from the other to gain at least one more. Summing and subtracting from
+the total multiplicity $4n$ gives the necessary test
+\[
+  n+6\ \le\ 2K+\sum_{p\ \mathrm{exceptional}} w(p).
+\]
+Here $K$ counts root incidences outside the exceptional set with one
+incidence per pair (form, distinct root). For an exceptional point
+$w=3$ if two unequal positive orders occur, and $w=2$ otherwise.
+Counting two nonexceptional incidences separately only weakens the test.
+
+The routine \texttt{profiles} in \texttt{profiles.py} lists the matrices
+of exceptional orders, one row per form and one column per exceptional
+point. Each row has sum $n$ or at most $n-5$, since there can be at most
+one other root in that row. A repeated row of sum $n$ is impossible.
+Columns must have one or two nonzero entries and the prescribed minimum.
+We apply the Wronskian test and retain one matrix per row and column
+permutation class. The counts before checking linear dependence are
+\[
+\begin{array}{c|rrrrrrrr}
+ n&1&2&3&4&5&6&7&8\\\hline
+ \mathrm{E3}&0&0&0&0&1&2&13&13\\
+ \mathrm{E4}&0&0&0&0&0&1&0&14
+\end{array}
+\]
+Call an exceptional point shared if two forms vanish there. The matrices
+without any shared exceptional point have the following row partitions,
+now including nonexceptional multiplicities. A partition $h+k$ denotes
+two distinct roots of the indicated multiplicities.
+\[
+\begin{array}{cc|llll}
+ &n&A&B&C&D\\\hline
+ \mathrm{E3}&6&6&6&6&2+2+2\\
+ &7&5+2&5+2&5+2&7\\
+ &8&6+2&6+2&6+2&8\\
+ \mathrm{E4}&6&6&6&3+3&3+3\\
+ &8&5+3&4+4&5+3&8\\
+ &8&5+3&5+3&5+3&5+3
+\end{array}
+\]
+
+\section{The sextics without shared exceptional points}
+
+For a polynomial $P=\sum_{i=0}^k p_i z^i$ put
+$s_i=p_i/\binom ki$. These moments are geometric for a pure $k$th
+power of a linear form, allowing a constant as a power at infinity.
+In particular a Hankel matrix $(s_{i+j})$ of available consecutive
+moments has rank at most one for a single power and at most $r$ for
+a sum of $r$ powers. For E3 in degree six normalize the exceptional
+points to $0,-1,\infty$ over $\overline{\Q}$. The determinant of the
+$4$ by $4$ Hankel matrix for $z^2(z+1)^2$, with $k=6$, is
+$-11/810000$, excluding a sum of three powers.
+
+In E4 the two sixth powers have distinct rational roots, which we can
+send to $0,\infty$. The remaining two forms are rational scalar multiples
+of cubes of monic quadratics, by Galois stability of their root pairs.
+Write them as
+\[
+ a(z^2+pz+q)^3,\qquad b(z^2+rz+s)^3,\qquad abqs(a+b)\ne0.
+\]
+The coefficients of $z^5,z^4,z^2,z$ give
+\begin{align*}
+ ap+br&=0,&
+ a(q+p^2)+b(s+r^2)&=0,\\
+ aq(q+p^2)+bs(s+r^2)&=0,&
+ apq^2+brs^2&=0 .
+\end{align*}
+If $q\ne s$, the middle two equations force $q=-p^2$ and $s=-r^2$.
+The remaining equations force $q^2=s^2$, impossible for distinct
+negative numbers. Thus $q=s$. Neither $p$ nor $r$ vanishes, since
+otherwise both do and the quadratics coincide. The coefficient of $z^3$
+now gives $ap^3+br^3=0$. Hence $r=-p$, $a=b$ and $q=-p^2$. Scaling
+$z$ by $p$ yields \eqref{eq:id}, which holds by expansion.
+
+\section{Shared exceptional points}
+
+We detail the exact tests implemented in \texttt{shared\_e3} and
+\texttt{shared\_e4}. For every asserted inconsistency the routine
+\texttt{impossible} checks that a Gr\"obner basis of the indicated
+equations over $\Q$ is $[1]$. A condition $f\ne0$ is imposed by adjoining
+an auxiliary variable $y$ and the equation $yf-1=0$.
+
+\subsection*{E3}
+Move one shared exceptional point to infinity and the others to $0,-1$
+over $\overline{\Q}$. Let $A,B$ vanish at infinity. Normalize $C,D$
+to be monic of degree $n$. Their difference $H=C-D$ must lie in the
+span of $A,B$ and has degree at most $n-2$. In particular the coefficients
+of $z^{n-1}$ of $C,D$ equal a common parameter $\mu$. Each of $C,D$
+takes the form
+\[
+ z^i(z+1)^j(z+\alpha)^k,\qquad k=0\text{ or }k\ge5.
+\]
+For $k>0$ this specifies $\alpha=(\mu-j)/k$, with $\alpha\ne0,1$.
+For $k=0$ we may leave $\mu$ unrestricted in that row as this only
+weakens a necessary condition. An identically zero $H$ here forces
+proportionality.
+
+A row among $A,B$ is fixed if no root outside the exceptional set
+occurs. Otherwise it is a pure power $(z+a)^k$, since
+$k\ge5$ and its order at infinity is at least two, leaving at most
+one more degree. Such an $a$ must avoid $0,1$. Use the following tests.
+\begin{itemize}
+\item With at most one free row, all three-rowed minors of the coefficient
+matrix of $A,B,H$ vanish.
+\item With two free rows of equal degree $k=n-2$, all three-rowed minors
+of the three-row Hankel matrix of $H$ in degree $k$ vanish.
+\item For distinct free degrees the only possibility is $6,5$ in degree
+eight. Subtract $[z^6]H$ times $(z+a)^6$ from $H$. The remaining quintic
+is pure, so its two-row Hankel matrix has rank at most one.
+\end{itemize}
+These necessary equations give the unit ideal in all cases tested.
+
+\subsection*{E4}
+Only degree eight remains here. As before send a shared point to infinity
+and label the forms so that $C,D$ are monic of degree eight.
+Now $H=C-D$ has degree at most five. In particular the first two
+elementary symmetric functions of the roots of $C,D$ agree. Each has
+at most two distinct roots. If either has just one root, both have
+the same single root, as is seen by centering at the common mean and
+using the vanishing sum of squares. If both have multiplicities $4,4$,
+the two centered pairs also coincide. Otherwise choose $C$ of type $5,3$,
+translate and scale to obtain
+\[
+ C=(z-3)^5(z+5)^3,\qquad
+ D=(z+3)^5(z-5)^3\quad\text{or}\quad D=(z^2-15)^4.
+\]
+Indeed the other form has mean zero and the same sum of squares, 120.
+The possibilities for $A,B$ after removing infinity are pure powers
+of degrees $5$ and $k\in\{0,3,4,5\}$, since the nonzero leading
+coefficient of $H$ in degree five forces one degree five.
+For $k=5$ test the three-row Hankel matrix of $H$. Otherwise subtract
+$[z^5]H$ times $(z+a)^5$ and require degree at most $k$ and purity by
+two-row Hankel minors. Each system gives the unit ideal.
+
+\section{The four remaining patterns}
+
+Send the root of largest multiplicity of $D$ in the table to infinity.
+This root is rational by uniqueness. The other three forms have full
+degree $n$ in the affine chart. Indeed a shared nonexceptional root
+would lower the Wronskian score by at least one. In the cases where the
+test has slack we justify disjointness separately below.
+Normalize these three forms to be monic. For a row of type $(n-j,j)$
+write
+\[
+ P_j(x,r)=(z+x-jr)^{n-j}(z+x+(n-j)r)^j,\qquad r\ne0.
+\]
+Its mean offset $x$ is rational. Its spread $r$ is rational when
+$j<n/2$. For a $4+4$ row we allow conjugate roots.
+
+\subsection*{Possible shared nonexceptional roots}
+At a shared root of order at least five in both forms, put that root at
+infinity instead. Then $H=C-D$ has degree at most $n-5$, so the other
+two monic rows agree through their first four normalized coefficients.
+Both have at most two roots. Their root power sums of orders $0,1,2,3$
+therefore agree by Newton's identities. Subtracting these sums gives
+a Vandermonde system on at most four distinct roots, forcing the same
+multiplicities everywhere and hence proportionality. This also covers
+all patterns with slack.
+
+\subsection*{Equal means}
+The four cases are indexed by $(n,m,b,d)$, where the three monic
+rows have small multiplicities $m,b,m$ and the remaining row has affine
+degree $d$. They are
+\[
+ (7,2,2,0),\quad (8,2,2,0),\quad (8,3,4,0),\quad (8,3,3,3).
+\]
+By the relation, the means are all equal or pairwise distinct.
+In the first case translate the common mean to zero. Set
+$c_i(j)=[z^{n-i}]P_j(0,1)/\binom ni$. The normalized coefficients of
+orders $i\le4$ are $c_i(j)r^i$. For $(n,j)=(7,2),(8,2),(8,3),(8,4)$
+respectively, $c_2\ne0$ and the ratios $c_4/c_2^2$ are
+$72/25,7/3,287/75,21/5$.
+If $m=b$, the columns of orders $0,2,4$ give a Vandermonde system in
+$r^2$. Three nonzero weights can annihilate them only if all three
+squares agree, forcing two identical rows. In the mixed case the row
+with $j=4$ has zero odd coefficients. The other two have nonzero
+$c_3,c_5$ for $j=3$, so orders three and five force equal squares
+for that pair. Orders zero, two and four then require equal ratios
+$c_4/c_2^2$ across the two types, a contradiction.
+
+\subsection*{Distinct means and the exact elimination}
+Normalize the three means to $0,1,t$ by a rational affine change, so
+$t\ne0,1$. Write the rows as $A=P_m(0,u)$, $B=P_b(1,v)$,
+$C=P_m(t,r)$. Leading coefficients and means force the residual
+$C-(1-t)A-tB$ to be a scalar multiple of $D$.
+
+For a monic polynomial $P$ use $P_i=[z^{n-i}]P/\binom ni$ and put
+$L_i=(1-t)A_i+tB_i$. The translation formula gives
+\[
+ C_i=t^i+\sum_{\ell=2}^i\binom i\ell t^{i-\ell}c_\ell(m)r^\ell .
+\]
+Thus $C_2=L_2$ and $C_3=L_3$ determine
+\[
+ s=r^2=(L_2-t^2)/c_2(m),\qquad
+ w=r^3=(L_3-t^3-3tc_2(m)s)/c_3(m).
+\]
+Both denominators are nonzero. Replace every $r^\ell$ for $\ell\ge2$
+by the corresponding product of $s$ and at most one factor $w$.
+The following polynomials in $u,v,t$ must vanish.
+\begin{align*}
+ &s^3-w^2,\qquad C_i-L_i\quad (4\le i<n-d),\\
+ &R_iR_{j+1}-R_{i+1}R_j \qquad(0\le i<j<d),\\
+ &\hspace{25pt}\text{where }\quad
+ R_i=\binom ni(C_{n-i}-L_{n-i})/\binom di .
+\end{align*}
+The minors express purity of the residual of degree $d$.
+
+The routine \texttt{distinct\_means} clears denominators and strips
+factors $u,v,t,t-1$ from the list. With the second polynomial as anchor
+it takes resultants in $t$ against every other polynomial. It again
+strips these nonvanishing factors, then takes resultants in $v$ of
+the first output against all later outputs. The gcd is nonzero.
+Any genuine $u$ must be a root of that gcd, even when some intermediate
+leading coefficients vanish. Exact factorization yields the following
+nonzero rational candidates.
+\[
+\begin{array}{c|l}
+(n,m,b,d)&u\\\hline
+(7,2,2,0),\ (8,2,2,0)&-1/2\\
+(8,3,4,0)&-1/3,\ 1\\
+(8,3,3,3)&-1/3
+\end{array}
+\]
+Interchanging $A,C$ and normalizing again places $r/(1-t)$ in the
+same list. For every candidate pair, substitute in $C-(1-t)A-tB$
+and require only that the coefficients above degree $d$ vanish,
+with $vt(t-1)\ne0$. All seven resulting ideals contain one.
+This completes the proof of Theorem~\ref{main}.
+
+\section{Reproduction and scope}
+Run \texttt{python3 profiles.py} with Python 3.10 or later, SymPy
+1.14.0 and python-flint 0.9.0. All computations use exact integers
+or rational numbers. The proof relies on the computer algebra systems
+for the stated determinants, resultants, factorizations and Gr\"obner
+bases. No floating-point or finite-field search is used as a certificate.
+The argument gives no bound on the degrees needed for other families.
+It does not decide the general finiteness question in problem 939.
+
+\medskip
+\noindent\textbf{Provenance.}
+This manuscript and the exact checks were developed using OpenAI
+GPT-6 in Codex, with separate adversarial review by AI. No human
+verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{jung}
+J.~Manji-Jung, \emph{On Erd\H{o}s Problem 939: computations, identities
+and obstructions for sums of $r$-powerful numbers}, preprint, revised
+8 December 2026,
+\href{https://github.com/joaquimmj/erdos-939/blob/main/paper/sections/geometry.tex}
+{section on geometry}.
+\end{thebibliography}
+\end{document}

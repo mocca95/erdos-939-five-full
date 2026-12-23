@@ -1,0 +1,494 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\title[Elliptic families for problem 939]{An obstruction to elliptic families in degrees\break up to ten for Erd\H{o}s problem 939}
+\author{Tony Montero Canete}
+\date{23 December 2026. Research draft for external review}
+\begin{document}
+\begin{abstract}
+Let $E/\Q$ be an elliptic curve with positive rank and
+$f:E\to\PP^2$ a nonconstant morphism defined over $\Q$. Suppose all
+positive contact orders with the lines $X=0$, $Y=0$, $Z=0$, $X+Y+Z=0$ are at least
+five and the image meets the positive triangle at a real parameter.
+Then $\deg f^*\OO(1)\ge11$. We use real signs, torsion, a local
+argument at a split multiplicative place, and exact polynomial
+eliminations. This partial result is independent of the recent
+truncated Vojta preprint.
+\end{abstract}
+\maketitle
+
+\section{Degrees below ten}
+The four sections to consider are the pullbacks of
+$X,Y,Z,-(X+Y+Z)$. They sum to zero. Their divisors are distinct:
+otherwise combine two proportional sections. No proper subsum
+vanishes by positivity. If there are only two proportionality
+classes, the relation would split. With three classes one obtains
+a base-point-free pencil of degree $d=\deg f^*\OO(1)$ with three
+distinct fibers of multiplicities at least five. They would contribute
+at least $12d/5$ to ramification, exceeding $2d$ by Riemann--Hurwitz.
+Thus the following proposition applies.
+
+
+We develop the low-degree part of the problem independently of the
+degree-ten elimination. The prime-order orbit argument is a special
+case of \href{https://github.com/joaquimmj/erdos-939/blob/main/paper/sections/geometry.tex}{Manji-Jung's orbit theorem}.
+The same source reports modular evidence on the remaining single-contact
+configurations. Here the real sign condition permits an exact exclusion.
+
+\textbf{Proposition.} Let $E/\mathbb Q$ be an elliptic curve. Suppose four nonzero
+rational sections of a line bundle of positive degree $d$ have pairwise
+distinct zero divisors, all geometric zeros have multiplicity at least
+five, and the sections sum to zero. Suppose that at a real point the four
+values, in a common trivialization, have three signs alike and the fourth
+opposite, none zero. Then $d\ge10$. If $E(\mathbb Q)$ is infinite the
+degree-ten theorem in Section~2 gives $d\ge11$.
+
+For $d<10$, each section has a single zero $P_i$, necessarily rational,
+of order $d\ge5$. Take one of these points as origin $O$, so all are
+$d$-torsion. No three sections are dependent, since a map of degree $d$
+to the projective line with three totally ramified fibres would require
+$3(d-1)\le 2d$. Their span has dimension three. Taking the determinant
+of the jets of orders zero, one and two of a basis gives a nonzero
+Wronskian, a section of the cube of the line bundle since the canonical
+bundle is trivial. Concretely, differentiate with respect to a nonvanishing
+invariant differential. A change of trivialization contributes only the
+third power of the unit by triangularity. Nonvanishing follows by choosing
+a basis with three different vanishing orders at any chosen point, since
+the leading coefficient is then a nonzero Vandermonde determinant times
+the product of the leading coefficients. Each $P_i$ contributes at least
+$d-2$ to its divisor. Hence $4(d-2)\le3d$, or $d\le8$.
+
+For $d=5,7$ the rational $d$-torsion is cyclic by the Weil pairing.
+Translation by a generator, followed by multiplication by a function
+of divisor $d[-T]-d[O]$, induces a rational linear operator $A$ on
+$L(d[O])$ with $A^d=\mu I$ for a nonzero rational $\mu$. All the sections
+are scalar multiples of orbit elements of $1$, and $1$ is not an
+eigenvector. If $\mu$ is not a $d$th power, then $X^d-\mu$ is irreducible
+over $\mathbb Q$. Indeed the constant term of a monic factor of degree
+$0<k<d$ would make $\mu^k$ a $d$th power, impossible. Otherwise scale $A$
+to have $A^d=I$. A polynomial of degree at most $d-1$ killing $1$ must
+then be divisible by the cyclotomic polynomial $1+X+\cdots+X^{d-1}$.
+Neither case allows a relation supported on at most four exponents.
+
+\subsection{Degree six}
+
+Four real sections whose sole zeros have even order cannot exhibit
+the required signs on a connected real curve. In fact ratios of section
+values have constant sign away from the zeros on each component, since
+all zeros and poles have even order. Evaluating at the zero of the
+isolated sign gives a contradiction on that component. So the real curve
+has two components.
+
+The group of rational six-torsion embeds into the product of its
+two-torsion and a cyclic group of order three by the Weil pairing. Two
+of the four points have the same three-primary part. Translate so that
+one is $O$ and another is a two-torsion point. If three are two-torsion,
+all four must be, since three functions are invariant under negation and
+hence so is the fourth. In the two-torsion subgroup the sections are
+$1$ and the three cubics $(x-e)^3$ for the roots $e$ of the Weierstrass
+cubic. These are independent by Vandermonde.
+
+Thus the remaining two points are $\pm P+R$ and $\pm P+S$ for a
+rational point $P$ of order three and rational $R,S$ killed by two.
+After completing the square and shifting the abscissa, the curve has model
+$$
+ y^2=x^3+(ax+b)^2,\qquad P=(0,b),\quad b\ne0,
+$$
+since the tangent at $P$ is a flex line $y=ax+b$.
+Translate all points by $R$, preserving the two-torsion subgroup. The
+first of the other points can be assumed to be $P$ after changing the
+sign of $P$ if needed. Its function is
+$f_P=(y-ax-b)^2$. Write $g=x^3+(ax+b)^2$.
+
+Suppose $R\ne S$. Then $S-R=(e,0)$ and translation by this point acts by
+$$
+ x\longmapsto e+\frac{h}{x-e},\qquad
+ y\longmapsto-\frac{hy}{(x-e)^2},\qquad h=g'(e).
+$$
+A function for $\pm P+(e,0)$ is $(x-e)^3$ times the corresponding
+translate of $f_{\pm P}$. The coefficients of $y$ in the two functions
+must be proportional, since the functions for the two-torsion points are
+even. Equivalently $ax+b$ and $(ae+b)(x-e)+ah$ are proportional, or
+$(ae+b)^2=a^2h$. Put $u=(ae+b)/(-e)$, so $e=-u^2$, $ae+b=u^3$.
+For $z=a/u$ this gives
+$$
+ 1=z^2(3+2z),\quad (z+1)^2(2z-1)=0.
+$$
+The value $-1$ would give $b=0$. At $1/2$, scaling by $u$ gives
+$Y^2=X^3+(X+3)^2/4$, whose right side is strictly increasing on
+$\mathbb R$. Its connected real locus contradicts the required signs.
+
+If $R=S$, the two points are $P,-P$. Their odd parts must cancel, so
+$x^3+2(ax+b)^2$ lies in the span of the two functions at two-torsion.
+If one is constant, compare the coefficients of $x^2,x$ with $(x-e)^3$.
+They require $2a^2=-3e$ and $4ab=3e^2$. Then $a\ne0$, $b=a^3/3$
+and $g(e)=-5a^6/27\ne0$. Otherwise let the two roots be $e_1,e_2$
+and the remaining root $e$. Put $s=e_1+e_2=-a^2-e$.
+In a combination $A(x-e_1)^3+(1-A)(x-e_2)^3$, the first and second
+moments of $e_1,e_2$ with these weights must be $-2a^2/3,4ab/3$.
+The second is $s$ times the first minus $e_1e_2=2ab-se$.
+Hence $10ab=s(3e-2a^2)$. With $u,z$ defined using $e$ as before,
+this gives
+$$
+ 10z(z+1)=-(1-z^2)(3+2z^2).
+$$
+Factoring gives $(z+1)^2(2z^2-4z-3)=0$. This has no rational root
+other than the singular choice $-1$.
+
+\subsection{Degree eight}
+
+Take as origin the point of contact of the isolated sign. The component
+with the specified signs cannot contain $O$ as shown above. Denote the
+other three points by $P_i$ for $1\le i\le3$. The Wronskian bound is an
+equality, so $6\sum P_i=O$ in the group law. Since each $P_i$ is killed
+by eight this gives $2\sum P_i=O$.
+
+In a model $y^2=g(x)$ with monic cubic and three real roots, the
+nontrivial two-torsion point $S$ on the identity component is at
+the largest root $e$. Each $4P_i$ is $O$ or $S$ because a double lies in
+the identity component. Up to constants, the functions for $P_i$ are
+squares when $4P_i=O$, and squares times $x-e$ when $4P_i=S$.
+Indeed take a function of divisor $4[P_i]-3[O]-[4P_i]$, square it
+and use $\operatorname{div}(x-e)=2[S]-2[O]$ in the latter case.
+The function $x-e$ has opposite signs on the two components away from
+its zero and pole. Since $4\sum P_i=O$, an even number of signs must
+change between components relative to the constant function for $O$.
+Zero changes are impossible by evaluating the relation at $O$.
+Thus precisely two switch, at points denoted $P,L$ with $4P=4L=S$.
+The unchanged point $J$ has $4J=O$ and has the isolated sign on the
+identity component, so $J$ lies on the other component.
+
+There is a rational two-torsion point on that component, namely $J$ if
+$2J=O$, and $J-2P$ otherwise. Thus all two-torsion is rational.
+Shift $e$ to zero. If $Q$ is a rational double $2W$ with $Q\ne O$
+then $x(Q)-e_i$ is a square for each root $e_i$. This follows by evaluating
+the difference of the cubic and the squared tangent at $W$ at $e_i$.
+Apply this first to $S=2(2P)$ to write
+$g=x(x+a^2)(x+b^2)$ with $a,b>0$ rational. The tangent at $U=2P$
+passes through $S$ and gives $x(U)^2=a^2b^2$, hence $x(U)=ab$ since
+$U$ is on the identity component. Applying the same square condition
+to $U$ shows $a/(a+b)$ and $b/(a+b)$ are squares. Scaling coordinates
+by $a+b$ and using the rational parametrization of the unit circle,
+then clearing its denominator, gives
+$$
+ g=x(x+p^4)(x+q^4),\quad p=1-t^2,\quad q=2t,\quad r=1+t^2,
+ \quad u=p^2q^2,\quad U=(u,ur^2).
+$$
+Here $t\in\mathbb Q$, $pq(p^2-q^2)\ne0$, and we may choose the sign
+of $y$ for $U$. The following points list all four halves of $U$,
+with $a=\pm p$, $b=\pm q$ independently, now reusing these letters:
+$$
+ z=ab(r+a)(r+b),\qquad W(a,b)=(z,zr(a+b)).
+$$
+Substitution gives the tangent line $y=mx-abz$ for $m=r(a+b)+ab$,
+which passes through $-U$. The four points are distinct by the ratios
+$y/x=r(a+b)$, so this is exhaustive. By choosing the initial signs of
+$p,q$ in the unit circle parametrization we may take $P=W(p,q)$.
+This normalization is valid since the coordinate scale factors are
+squares in $x$ and cubes in $y$, and the displayed formulas are
+homogeneous of the corresponding weights.
+
+The point $J$ is either at $-p^4$ or $-q^4$ with order two, or at
+$x=-u$ with order four and tangent slope $\pm(p^2-q^2)$, from the
+same tangent calculation for a half of $S$. Since $2(J+P+L)=O$,
+the first cases give $L=-W(a,b)$ and the latter give $L=W(a,b)$ with
+$(a,b)\ne(p,q)$. These are fourteen possibilities.
+
+The accompanying \texttt{contact8.py}, run in the same directory
+as \texttt{contact10.py}, checks the following exact polynomial
+calculation. For $J$ take $(x+p^4)^4$, $(x+q^4)^4$ or
+$(y\mp(p^2-q^2)x)^4/x^2$, respectively. For $\epsilon W(a,b)$ use
+$$
+ \frac{(y-\epsilon mx+\epsilon abz)^4(y-\epsilon r^2x)^2}
+      {(x-u)^4x}.
+$$
+The divisors follow by adding the tangent-line divisors, producing
+$8[\epsilon W]-8[O]$ in the latter formula. Reduce by $y^2=g$,
+cancel denominators and form the three coefficient columns for $J,P,L$
+in the basis $x,x^2,x^3,x^4,y,xy,x^2y$ modulo constants. The gcd in
+$\mathbb Q[t]$ of all their three-row minors has no factors left in any
+of the fourteen cases after stripping
+$$
+ t,\quad t-1,\quad t+1,\quad t^2+1,\quad t^2+2t-1,\quad t^2-2t-1.
+$$
+The first three are excluded by $pq\ne0$, the fourth has no rational
+root, and the last two would give $p^2=q^2$. This contradicts the
+relation with the constant section and finishes the proof.
+
+\clearpage\section{Excluding degree ten in positive rank}
+
+\subsection{Statement and scope}
+
+Let $E/\mathbb Q$ be an elliptic curve with infinitely many rational points.
+Let $L$ be a line bundle of degree ten on $E$. Suppose four nonzero rational
+sections $F_i$ have pairwise distinct zero divisors and that every geometric
+zero of each section has multiplicity at least five.
+
+\textbf{Theorem.} The four sections are linearly independent.
+
+Consequently no such elliptic family yields a nondegenerate four-term
+identity for the $r=5$ question. Indeed each zero divisor is $5D_i$, with
+$D_i$ an effective rational divisor of degree two, possibly twice a point.
+Here “rational” for a divisor allows a conjugate pair. The conclusion concerns
+identities over a curve and does not impose a height bound on isolated
+solutions. In particular it gives no finiteness theorem for all the integers
+in the problem.
+
+Manji-Jung's \href{https://github.com/joaquimmj/erdos-939/blob/main/paper/sections/geometry.tex}{geometry section}
+handles the absence of rational five-torsion and discusses computational
+evidence in the remaining degree-ten case. The symmetric test in the last
+section below comes from his \href{https://github.com/joaquimmj/erdos-939/blob/main/drafts/breakthrough/elliptic-function-field/h2_S2.py}{catalecticant computation}.
+We give a local obstruction reducing all nonsymmetric cases to that test
+and a separate exact resultant certificate for the symmetric case. In the
+latter one must allow the change of origin to be defined over an extension.
+
+\subsection{Preliminary reductions}
+
+A relation on two sections would make their zero divisors identical. A
+minimal relation on three produces, after removing common base points,
+a morphism to a line of degree $n>0$ with three distinct fibres having all
+multiplicities divisible by five. By Riemann–Hurwitz their contribution
+to ramification is at least $3(4n/5)>2n$, impossible. Thus in a dependence
+we can absorb four nonzero coefficients into the sections and assume
+$\sum_i F_i=0$. Rational coefficients suffice since the sections are rational.
+
+Write $s_i$ for the sum in the group law of the two points in $D_i$.
+The identification $\operatorname{Pic}^0(E)\simeq E$ gives
+$5(s_i-s_j)=0$. Translate the arguments by a half of $s_1$ so the first
+class becomes zero. The classes in these coordinates are the original
+differences $s_i-s_1$. They belong to $E(\mathbb Q)[5]$,
+which has order one or five by the Weil pairing. We use $s_i$ for these
+translated classes from now on. Identify the translated bundle with
+$\mathcal O(10O)$, taking sections as functions with divisor
+$5D_i-10O$.
+
+For any class $A$, translate by a half of $A$ and identify the new bundle
+again with $\mathcal O(10O)$. This changes all classes by $-A$.
+Sections of the original class $A$ are now scalar multiples of
+$\ell(x)^5$ for a linear polynomial or a constant, since a degree-two
+effective divisor of sum zero is $[P]+[-P]$, a fibre of $x$.
+This also covers the fibre $2[O]$. In particular the entire space
+spanned by these sections is fixed by negation. In the original coordinates
+every nonzero linear combination of class-$A$ sections therefore has
+zero divisor invariant under $J_A(P)=A-P$. We use invariance for the
+section divisor, which includes the contribution from the chosen pole divisor.
+
+If three classes coincide, the fourth zero divisor would also be
+$J_A$-invariant, giving $2(s_4-A)=0$, hence $s_4=A$. In a single class,
+four distinct fifth powers of linear forms are independent by the
+Vandermonde determinant, after a change of coordinates avoiding infinity.
+
+\subsection{A split multiplicative place}
+
+Suppose now that $E(\mathbb Q)[5]$ is generated by a point $T$ of order five.
+Use Tate normal form for $(E,T)$,
+$$
+ E_b:\quad y^2+(1-b)xy-by=x^3-bx^2,\qquad T=(0,0),
+ \qquad \Delta=b^5(b^2-11b-1).
+$$
+For clarity, translate $T$ to the origin and its tangent to $y=0$.
+Then $a_4=a_6=0$, $a_3\ne0$ by smoothness and $a_2\ne0$ since
+$3T\ne O$. Scale to make $a_2=a_3=-b$, and put $a_1=1-c$.
+The chord law gives $2T=(b,bc)$ and $x(3T)=c$, whence $c=b$.
+
+The choices $b=1,-1$ both give the rank-zero curve
+\href{https://www.lmfdb.org/EllipticCurve/Q/11/a/3}{$Y^2+Y=X^3-X^2$, LMFDB 11.a3}.
+Take $(X,Y)=(x,-y)$ or $(x+1,y+x)$ respectively.
+We use its known Mordell–Weil rank here. An alternative independent
+check is the classical theorem that $X_1(11)(\mathbb Q)$ consists of its
+five rational cusps, on this standard model.
+
+For any other rational $b$ there is a prime $p$ with $v_p(b)\ne0$.
+For $v_p(b)>0$ the displayed model reduces to $y^2+xy=x^3$.
+For $v_p(b)<0$, first substitute $x=b^2 X$, $y=b^3 Y$, obtaining
+$Y^2-X Y=X^3$ on reduction. Both models have $c_4$ a unit and a split
+node, also in characteristic two. They are minimal and $T$ reduces
+to the node. By Tate uniformization, with valuation $v$ normalized by
+$v(q)=1$ for the Tate parameter $q$, we have
+$$
+ E(\mathbb C_p)\simeq \mathbb C_p^*/q^{\mathbb Z},
+ \qquad r(P)=v(z_P)\pmod{\mathbb Z}.
+$$
+The kernel of $r$ is the subgroup of nonsingular reduction, so $r(T)$
+has order five. In particular $r$ is injective on the rational five-torsion.
+For these standard uniformization facts and the coordinate series below
+see J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, second edition,
+Appendix C \S14 and \emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Chapter V.
+
+\subsection{Two local observations}
+
+\textbf{Distinct classes.} Sections of pairwise distinct classes cannot sum to
+zero. To see this, take lifts $u,w$ of the two points of $D_i$ in the Tate
+parametrization. Their product satisfies $(uw)^5=q^{a_i}$ with $a_i$
+integral, and $a_i$ modulo five is determined by $r(s_i)=a_i/5\bmod 1$.
+Define
+$$
+ \theta(z)=(1-z)\prod_{n\ge1}(1-q^n z)(1-q^n/z).
+$$
+It has simple zeros precisely at $q^\mathbb Z$ and
+$\theta(qz)=-z^{-1}\theta(z)$. Therefore, up to multiplication by a
+nonzero constant,
+$$
+ F_i(z)=z^{-a_i}
+ \left(\frac{\theta(z/u)\theta(z/w)}{\theta(z)^2}\right)^5.
+$$
+Indeed the right side is periodic with period $q$ and has the prescribed
+divisor. Their ratio is analytic on $\mathbb C_p^*$ and periodic, hence
+constant by its Laurent expansion, since the coefficient of $z^j$ is
+multiplied by $q^j$ under $z\mapsto qz$.
+
+In any open subinterval of $0<t=v(z)<1$ avoiding the finitely many
+retractions of all the zeros, each valuation $v(F_i(z))$ is affine in
+$t$ with integral slope congruent to $-a_i$ modulo five. This follows
+factor by factor from $v(1-h)=\min(0,v(h))$ for $v(h)\ne0$, with
+only finitely many nonzero contributions locally. Since these slopes are
+distinct, choose a rational $t$ in the interval away from every crossing.
+There is then a unique term of least valuation, which prevents cancellation.
+
+\textbf{Two sections of one class.} A nonzero sum of two class-$A$ sections,
+allowing nonzero scalar multiples, cannot have its zero divisor invariant
+under translation by a nonzero rational five-torsion point. To prove this,
+center at a half of $A$. Translation of the argument shifts all retractions
+by a constant and preserves the asserted invariance. Use the Tate
+$x$-coordinate, for which
+$$
+ x(z)=\sum_{n\in\mathbb Z}\frac{q^n z}{(1-q^n z)^2}
+       -2\sum_{n\ge1}\frac{q^n}{(1-q^n)^2}.
+$$
+Each fibre over $\alpha\in\mathbb P^1(\mathbb C_p)$ has its two points,
+counting multiplicities, retracting to $\pm h$ where
+$$
+ h=\min\{1/2,\max\{0,v(\alpha)\}\},
+ \quad v(0)=+\infty,\quad v(\infty)=-\infty.
+$$
+In fact for $0<t<1$ the terms indexed by $0,-1$ have valuations
+$t,1-t$, and all the other terms have valuation at least one.
+At $t=1/2$ cancellation only raises the valuation. At $t=0$ the
+term indexed by zero has valuation at most zero or is a pole.
+Negation interchanges the two points in a fibre.
+
+If the two sections are proportional, each zero in the sum already has
+multiplicity at least five. Otherwise the five roots on the quotient
+line of the binary quintic $c_1\ell_1^5+c_2\ell_2^5$ are
+$M(\zeta^k)$ for a fractional linear map $M$ and a primitive fifth root
+$\zeta$, $0\le k<5$. The five roots of unity are equidistant in the
+$p$-adic metric, even at $p=5$ (all primitive fifth roots are conjugate
+over $\mathbb Q_5$). For any nonzero affine linear function evaluated at
+those roots, its valuation is constant except possibly at one of them.
+Indeed the differences of the five values have one common absolute value
+when the function is nonconstant. By the ultrametric inequality either
+all values have equal absolute value or only one is smaller. Apply this
+to the numerator and denominator of $M$. At least three of the
+$M(\zeta^k)$ have equal valuation. Thus at least three points of the
+degree-ten zero divisor retract to a single value, counted with
+multiplicity. Translation invariance would repeat this mass at five
+distinct retractions, exceeding degree ten. This proves the observation.
+
+\subsection{Exhaustion of the remaining patterns}
+
+If there are two pairs of classes $A,B$, the sum of the first pair is
+nonzero, and its zero divisor is invariant under both $J_A$ and $J_B$,
+hence under translation by $A-B$. The second local observation excludes
+this. For a single repeated class take it to be zero, and write the other
+two classes as $B,C$. Let $J$ denote pullback by negation on functions.
+The sum $F_B+F_C$ is even. If $C\ne-B$, subtracting the negated sum
+yields a relation of four distinct classes $B,C,-B,-C$, excluded by
+the first observation. Hence $C=-B$.
+
+Now $H=F_B-JF_C$ satisfies $JH=H$ by the evenness just established.
+Both its terms have class $B$. If nonzero its section divisor would be
+invariant under $J_0$ and $J_B$, again violating the second observation.
+Consequently $F_C=JF_B$. It remains to rule out a trace $F_B+JF_B$
+that is a sum of two independent fifth powers on the quotient line.
+
+\subsection{Exact elimination of the trace}
+
+For this last case take $T=B$ in the Tate normal form. All displayed
+coordinate changes to that form are rational. The initial change of
+argument centering the repeated class can be taken over a field $K$ of
+degree $1,2$ or $4$ over $\mathbb Q$. Indeed the four halves of a
+rational point form a Galois set of size four and an orbit of size three
+leaves a rational half. The translated effective divisor $D_B$ is defined
+over $K$. Write
+$$
+ f=(1+x)y-x^2,\qquad \sigma=(y-b)/x.
+$$
+Here $\operatorname{div}(f)=5[T]-5[O]$. For example the product of $f$
+with its conjugate under negation is $-x^5$, $f(-T)=b\ne0$, and $f$
+has a pole of order five at $O$. The function $\sigma$ has simple poles
+at $O,T$ and no others. Thus $1,\sigma$ form a basis for
+$L([O]+[T])$. Since $D_B$ has sum $T$, up to constants $F_B$ is
+either $f$ or $f(\sigma-m)^5$ with $m\in K$. The first possibility has
+trace $(b-3)x^2+(2b-1)x+b$, which as a binary quintic has a multiple
+root at infinity. A nontrivial sum of two independent fifth powers
+has five simple roots.
+
+For the other possibility form
+$$
+ P(x)=\operatorname{Tr}\big(f(\sigma-m)^5\big)=
+ \sum_{i=0}^5 \binom{5}{i} a_i x^i,\qquad
+ \operatorname{Tr}(G)=G+JG.
+$$
+If the required representation exists, the Hankel matrix
+$(a_{i+j})_{0\le i\le 2,\,0\le j\le3}$ has rank at most two,
+since a fifth power contributes rank one. Let $U,V$ be the determinants
+of columns $012,013$ respectively, with all entries first multiplied
+by ten. These two minors suffice for the following certificate.
+
+The accompanying \texttt{contact10.py} calculates in integer
+arithmetic. Reduce $f(y-b-mx)^5$ to $A+yB'$ using
+$y^2=x^2(x-b)+((b-1)x+b)y$. Then $P=(2A+((b-1)x+b)B')/x^5$.
+The bidegrees of $U,V$ in $(b,m)$ are $(18,15),(16,14)$, so the
+Sylvester resultant in $m$ has degree at most $18\cdot14+16\cdot15=492$
+in $b$. Exact interpolation at $b=0,\ldots,492$ gives its primitive
+part, with positive leading coefficient,
+$$
+ b^{80}(b^2-11b-1)^{27}(b-3)^{21}R(b).
+$$
+Here $R$ has degree $67$, leading coefficient $1024$ and no root modulo
+$211$. Reduction modulo $211$ therefore rules out every rational root
+of $R$, since a rational root in lowest terms has denominator dividing
+$1024$. The resultant vanishes for a common finite root even at a
+specialization where leading coefficients vanish. Nonsingularity leaves
+only $b=3$. At that value the primitive gcd in $m$ is
+$$
+ \big(5-10m+10m^2-2m^3\big)^2.
+$$
+The cubic has no root modulo seven, hence is irreducible over $\mathbb Q$.
+A root cannot lie in $K$ since $3$ does not divide $[K:\mathbb Q]$.
+This proves the theorem.
+
+Use Python 3.10 or later. In the \texttt{elliptic} directory run
+both \texttt{contact8.py} and \texttt{contact10.py}.
+The resultant computation uses fraction-free elimination and exact
+divisions. The program checks the degree and factor assertions, the modular
+root tests and the specialized gcd. No external algebra package is needed.
+
+\medskip
+\noindent\textbf{Scope and provenance.} This argument excludes maps
+of small degree. It does not decide the number of primitive sums of
+three 5-full integers with 5-full sum. The draft and the exact checks
+were developed using OpenAI GPT-6 in Codex, with separate adversarial
+review by AI. No human verification is claimed.
+\end{document}

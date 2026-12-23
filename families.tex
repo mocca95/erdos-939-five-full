@@ -1,0 +1,814 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\title[Primitive sums of three 5-full numbers]{When does one primitive sum of three 5-full numbers generate infinitely many?}
+\author{Tony Montero Canete}
+\date{23 December 2026. Research draft for external review}
+\begin{document}
+\begin{abstract}
+Let $N(B)$ count primitive positive solutions of $a+b+c=d\le B$ with
+all four entries 5-full. We obtain $N(B)\ll_\eps B^{2/15+\eps}$
+and a trichotomy. Either $N$ is bounded, or it is subpolynomial and
+at least of order $\sqrt{\log B}$, or it has a power lower bound.
+There is a computable height above which \emph{each} solution belongs
+to a rational or positive-rank elliptic family unconditionally producing
+infinitely many such solutions. We give a criterion for the family,
+including a test on the seed. The global results use Theorem A of
+OpenAI's December 2026 preprint on truncated Vojta, taken as an input
+pending independent review. We do not determine which alternative holds.
+\end{abstract}
+\maketitle
+
+\section{Results and scope}
+An integer $n>0$ is 5-full if $v_p(n)=0$ or $v_p(n)\ge5$ at every
+prime. Write
+\[
+  a+b+c=d,\qquad \gcd(a,b,c)=1,\qquad a,b,c,d\text{ positive and 5-full}.
+  \tag{1}\label{eq:problem}
+\]
+Count ordered triples of summands, with repetitions allowed.
+All statements hold separately if the summands must be distinct.
+We use the four lines on $\PP^2$ given by
+\[
+   L_1=X,\quad L_2=Y,\quad L_3=Z,\quad L_4=X+Y+Z.
+\]
+A solution is a point in the positive triangle, with the primitive
+representative taken positive. Its usual multiplicative height is between
+$d/3$ and $d$. One may use the embedding by all four forms to get exactly $d$.
+
+This is the remaining finiteness question at $r=5$ of Erd\H{o}s
+problem 939 \cite{erdos,bloom}. For $r=3$ see Nitaj and Cohn
+\cite{nitaj,cohn}. For $r=4$ see the claimed exclusion in \cite[Cor.~7.3]{beal}.
+For every $r\ge6$ the binomial construction posted by Price
+\cite{forum} gives infinitely many solutions with $r-2$ summands.
+Cambie and Kitamura give examples at $r=5$ \cite{bloom,forum}.
+Manji-Jung \cite{jung} reports just those two through $10^{22}$
+and describes the geometry of possible families. No search bound is
+used here.
+
+\medskip
+\noindent\textbf{External input (V).}
+We invoke Theorem A of \cite{vojta} only over $\Q$ at degree one.
+On a smooth projective geometrically integral variety with reduced
+normal crossings divisor $D$, big line bundle $A$ and prescribed
+height presentations, outside a computable proper closed set one has
+\[
+ h_{K+D}(P)\le N^{(1)}_S(D,P)+\eta h_A(P)+C.
+ \tag{2}\label{eq:V}
+\]
+Here $\eta>0$ is rational and the truncated count sums $\log p$ once
+per prime of reduction into the boundary outside a fixed finite set $S$.
+In positive dimension the input permits prescribing any integer $C$, by enlarging
+the closed set. We treat (V) as a hypothesis throughout the global
+claims. It was announced less than two weeks before this draft.
+Our proofs do not audit it.
+
+\begin{defn}\label{def:family}
+A family through a solution $P$ consists of a smooth projective
+curve $Y/\Q$, a nonconstant morphism $f:Y\to\PP^2$ over $\Q$ and
+$R\in Y(\Q)$ over $P$. Require
+\begin{enumerate}
+\item $Y=\PP^1$ or $Y$ is an elliptic curve over $\Q$ with a specified
+rational point of infinite order,
+\item all positive geometric multiplicities of each divisor
+$f^*(L_i=0)$ are at least five.
+\end{enumerate}
+The condition on $P$ includes primitivity and the actual prime
+valuations, also at bad primes. The identically zero section is excluded.
+\end{defn}
+
+\begin{thm}[A threshold and an equivalence]\label{th:main}
+Assume (V). One can compute a finite set of rational points $T$ and
+a degree bound $D_0$ such that each solution outside $T$ has a family
+as in Definition~\ref{def:family} with $\deg f^*\OO(1)\le D_0$.
+In particular there is a computable $B_0$ such that the following are
+equivalent.
+\begin{enumerate}
+\item There are infinitely many solutions.
+\item Some solution has $d>B_0$.
+\item There is a family as in Definition~\ref{def:family}.
+\end{enumerate}
+Given the family, the implication from (3) to (1) in this list is
+independent of (V), and yields infinitely many solutions arbitrarily
+close to the seed at any prescribed finite set of places.
+\end{thm}
+
+\begin{thm}[Counting]\label{th:count}
+Assume (V). For all $\eps>0$,
+\[
+                    N(B)\ll_\eps B^{2/15+\eps}.
+\]
+Exactly one of the following alternatives holds.
+\begin{enumerate}
+\item There are finitely many solutions.
+\item $\sqrt{\log B}\ll N(B)\ll_\eps B^\eps$ for every $\eps>0$.
+\item $N(B)\gg B^\delta$ for some $\delta>0$.
+\end{enumerate}
+The last case is equivalent to existence of a family with $Y=\PP^1$.
+\end{thm}
+
+The threshold is a computability result. We have no tractable value
+for it, and checking through it alone would not decide finiteness.
+The point of the equivalence is that an affirmative answer to
+\emph{infinitude} must have an algebraic witness of bounded degree.
+The implication from infinitude to a family uses both the ambient and curve cases of (V).
+The converse requires a lift over $\Q$ and a way of moving the seed
+without losing any local conditions.
+
+For context, non-density from Vojta is the argument of Abramovich
+and V\'arilly-Alvarado \cite{ava}. See also the four-term exceptional
+locus formulation \cite{four}. Manji-Jung \cite[Geometry]{jung}
+already lists the contact types heuristically under a Campana
+hypothesis. We use these ideas explicitly. Our additional steps are
+the effective removal of exceptional seeds, passage to families over
+$\Q$, the count on varying elliptic twists and a low-degree analysis
+for the exponent. The latter uses Wronskians as in \cite{jung}.
+
+\section{Reduction to marked curves}
+\subsection{Effective exceptional sets}
+Use (V) with $D$ the four lines, $A=K+D=\OO(1)$ and the same heights
+from the four forms, $\eta=1/10$ and $C=-1$. The lines have no triple
+intersection. With the standard model,
+\[
+ N^{(1)}_S(D,P)\le \log\rad(abcd)\le\tfrac15\log(abcd)
+ \le\tfrac45\log d.
+\]
+Thus every solution lies in the proper closed set. Keep isolated
+points, singularities and intersections as a finite exceptional set.
+A rational point on a component not defined over $\Q$ lies also on a
+distinct conjugate. Discard the boundary components and, in the
+distinct version, any component on which two summands agree.
+For every remaining geometrically integral component over $\Q$ use
+its normalization $\nu:C\to\PP^2$. Away from the omitted points a
+rational point lifts uniquely over $\Q$.
+
+For a geometric point $q$ of $C$ over the boundary write
+$e_{iq}=\ord_q(\nu^*L_i)$, meaning the order as a section. Put
+\[
+ m_q=\max_{i:e_{iq}>0}\left\lceil5/e_{iq}\right\rceil,\qquad
+ M=\{q:m_q>1\},\qquad
+ \chi=2-2g(C)-\sum_{q\in M}(1-1/m_q).
+\]
+Weights are in $\{2,3,5\}$ on $M$. Count points over an algebraic
+closure in this formula. At a simultaneous contact the smaller
+positive $e_{iq}$ controls the weight.
+
+We spell out the local rule. Outside an effectively removable finite
+set of primes, the curve has a smooth proper model, the reduced
+boundary upstairs is finite \'etale with disjoint geometric points,
+the map extends, and the divisor equalities extend. This follows by
+spreading out the curve, map and finitely many equalities of Cartier
+divisors, inverting denominators and removing the images of failure
+loci by properness. Equivalently one can enumerate finite sets and
+check these open conditions on projective models by elimination.
+For a rational point reducing to $q$ after unramified base change,
+write $k$ for its intersection multiplicity with the local section.
+The four normalized valuations are $k e_{iq}$, with zeros allowed.
+Indeed a local equation is a unit times the indicated power of a
+parameter, and the coordinate sections have no base point.
+Hence a solution has $k\ge m_q$. Conversely on a curve all of whose
+positive contacts are at least five, every rational point off the
+boundary passes the test at every good prime.
+
+\begin{lem}\label{lem:hyper}
+Under (V) the solutions on components with $\chi<0$ belong to a
+computable finite set.
+\end{lem}
+\begin{proof}
+Group the marks into closed points $Q_j$ of weight $m_j$.
+Set $D'=\sum Q_j$, $U=K_C+D'$ and
+$A=n(U-\sum Q_j/m_j)$ with $n$ sufficiently divisible. This is
+ample by degree. Choose heights $h_j$ using a very ample multiple
+$b_j Q_j$, divided by $b_j$, with the section vanishing on
+$b_j Q_j$ among the coordinates. By the product formula, at a
+point off $Q_j$ this height dominates the sum of local intersection
+multiplicities times $\log p$ outside an enlarged finite set.
+Indeed each local contribution is a positive multiple of the logarithm of the ratio of the maximum
+coordinate norm to the norm of that section, hence nonnegative. Thus $N^{(1)}_S(D',P)\le\sum h_j(P)/m_j$ for solutions.
+Choose $n$ also divisible by $m_j b_j$. Take $\eta=1/(2n)$.
+
+Here is an exact presentation avoiding any ineffective comparison.
+Choose $H$ sufficiently ample that $U+H$ is generated, and use
+$h_U=h_{U+H}-h_H$. Present $A$ by the difference
+$n(U+H)-(nH+\sum(n/m_j)Q_j)$ with product generating sets, giving
+$h_A=n h_U-\sum(n/m_j)h_j$ exactly. A computable lower bound
+$h_A\ge -c$ follows as follows. Denote the two generated bundles by
+$B_1,B_2$. Choose $k$ so that $kA$ is generated. The products of
+generators for $kA$ and $kB_2$ generate $kB_1$. Compare their height
+to the height of the products of $k$ generators for $B_1$: two
+base-point-free lists on the same line bundle differ in height by an
+effectively bounded amount. Use the affine chart argument below. Since the product height is at least
+$k h_{B_2}$ this gives the lower bound. Now prescribe
+$C<-c/(2n)$ in (V). A solution outside its finite set would have
+$-c/(2n)\le h_A/(2n)\le C$, which is impossible.
+
+For the comparison, embed the curve and use each standard affine
+chart where the chosen homogeneous coordinate is locally largest.
+The other normalized coordinates have absolute value at most one.
+On that affine chart each member of either generating list is a
+linear combination of the other list with regular coefficients,
+by the surjection of modules of sections on an affine scheme.
+Polynomial representatives in chart coordinates can be found by
+linear algebra with increasing degrees. Their coefficient bounds
+give both local inequalities, with constant one away from finitely
+many places. Summing proves the assertion.
+\end{proof}
+
+Thus besides finitely many points only the following cases remain.
+\begin{itemize}
+\item Genus one with no marks.
+\item Genus zero with $\chi>0$. There are at most two marks of
+arbitrary weights, or the weights are $(2,2,k)$ with $k=2,3,5$,
+$(2,3,3)$ or $(2,3,5)$.
+\item Genus zero with $\chi=0$. The weights are $(2,2,2,2)$ or $(3,3,3)$.
+\end{itemize}
+This follows by summing $1-1/m$. A genus-zero normalization with a
+rational seed is $\PP^1$. If needed, existence of rational points on
+a smooth conic is decidable by the local-global theorem.
+
+\section{Producing families over the ground field}
+\begin{lem}[Moving the seed]\label{lem:move}
+For a family of degree $D$ in Definition~\ref{def:family},
+its solutions with $d\le B$ number $\gg B^{2/D}$ in genus zero,
+and $\gg\sqrt{\log B}$ in genus one. One can impose arbitrarily
+small fixed neighborhoods of the seed at any finitely many places.
+\end{lem}
+\begin{proof}
+Off a fixed finite set of primes use the local rule above on $Y$.
+At the other primes the normalized valuations of the four nonzero
+coordinates are locally constant. At infinity positivity is open,
+as is distinctness when required.
+
+On $\PP^1$ count coprime integer pairs in a box of scale $T$ in
+a real sector and a primitive congruence class modulo a fixed modulus
+contained in the prescribed neighborhoods. There are $\gg T^2$
+by M\"obius inversion: the main density is the positive class density
+times $\prod_{p\nmid M_0}(1-p^{-2})$ for modulus $M_0$, and the
+error is $O(T\log T)$ for a box away from the origin. Their image
+has $d\ll T^D$ by evaluation. In genus one take the seed plus $j$
+times a point of infinite order. In the compact product of local
+groups, returns of $j$ times that point to any neighborhood of zero
+have bounded gaps. Indeed finitely many translates by orbit points
+cover the orbit closure. The logarithmic height of the image is
+$O(1+j^2)$ by canonical heights. In both cases each image point
+has at most $D$ preimages.
+\end{proof}
+
+\subsection{Positive Euler characteristic}
+Suppose $\chi>0$ in genus zero. Given a rational seed $p$ on $C$
+off the boundary, we construct a cover $\pi:Y\to C$ of degree at
+most 60, with $Y\simeq\PP^1$ over $\Q$ and a rational point over $p$.
+Require ramification index at least $m_q$ at every point above each mark.
+For zero marks use the identity. For one mark adjoin an auxiliary
+rational mark away from $p$ and the boundary, of the same weight.
+For two marks raise both weights to their maximum. This modification
+respects Galois action.
+
+Over $\overline{\Q}$ take the cyclic quotient for two equal indices
+or the rotation group quotient with the specified three indices.
+The groups for $(2,2,k),(2,3,3),(2,3,5)$ have orders $2k,12,60$.
+We recall precisely the uniqueness used here
+\cite[\S2.1]{pakovich}. On the punctured target the loops around
+the branch points have product one. Factoring by the indicated
+powers of these loops gives the cyclic or spherical triangle group
+of order equal to the degree. A connected covering of this degree
+with these ramification indices is therefore the regular covering:
+the stabilizer in that finite group is trivial. The pointed cover
+is unique up to unique isomorphism over the target once a point
+over $p$ is specified. These classical covers exist over
+$\overline{\Q}$, for instance by the finite rotation groups in
+$\mathrm{PGL}_2$ and a change of target coordinates. The pointed
+isomorphisms are algebraic over $\overline{\Q}$ (on the source they
+are M\"obius maps determined by the images of three geometric points).
+
+Each Galois conjugate of this pointed object has the same branch
+data and base point. Uniqueness supplies the descent cocycle, so
+Galois descent gives a smooth genus-zero source over $\Q$ with
+a rational lift of $p$. It is a projective line. Composing with
+$\nu$ multiplies the contact orders as required. This argument
+does not require rational branch points or rational deck transformations.
+
+\subsection{Zero Euler characteristic}
+First suppose $C$ has genus one. For a fixed rational divisor class
+$H$ of degree $h>0$ (take the pullback of a line), put
+\[
+                 \lambda(p)=[hp-H]\in\Pic^0(C).
+\]
+Outside a computable finite set of $p\in C(\Q)$ this point has
+infinite order. Indeed the map is a translate of multiplication by
+$h$ over an algebraic closure, hence finite. The rational torsion
+subgroup is effectively bounded by reduction at two distinct good
+primes, using injectivity on prime-to-residue-characteristic torsion.
+Take the inverse image of the corresponding torsion bound, for
+example the kernel of multiplication by the product of the two group
+orders on the Jacobian. These computations use only the curve and
+$H$; in particular one need not find a rational origin to construct
+the exceptional set. The Jacobian and the displayed morphism may
+also be constructed over a finite extension using a chosen algebraic
+point as origin and the divisor class group law. That suffices for
+an upper bound on the rational exceptions. A seed outside the set
+gives an origin and $\lambda(p)$ supplies the infinite-order point.
+No cover is necessary.
+
+For a marked line with $\chi=0$,
+write $m=2$ for four marks and $m=3$ for three. Choose a rational
+coordinate with infinity unmarked, and let $F$ be a separable
+polynomial over $\Q$ vanishing simply at the marks, of degree
+$s=4$ or $3$, respectively. Consider the smooth projective model
+\[
+                  E:\quad z^m=F(t).
+\]
+It has genus one by Riemann--Hurwitz, with ramification index $m$
+at each mark and none elsewhere. Let $H$ now be a fiber class of
+degree $m$. The points $R$ above rational parameters have degree
+at most $m$. The set of these $R$ for which $[mR-H]$ is torsion is
+contained in a computable finite set. For clarity, torsion of degree
+at most $m$ on a fixed Jacobian is killed by a computable integer.
+At a good prime $\ell$ its prime-to-$\ell$ part divides the product
+of $\#J(\F_{\ell^i})$ over $1\le i\le m$. Use two distinct primes
+and multiply the products. Pull back this kernel by the finite map
+$R\mapsto[mR-H]$ and project to the line. Add infinity to the exceptions.
+
+For any other rational seed $p$ take the twist
+\[
+                Y_p:\quad F(p)z^m=F(t).
+\]
+Its rational point $R_p=(p,1)$ makes it elliptic. Over the algebraic
+closure it identifies with $E$ over the line, so the rational class
+$[mR_p-H_p]$, where $H_p$ is a fiber on $Y_p$, has infinite order.
+The cover gives a family of degree $m\deg\nu^*\OO(1)$.
+A positive rank assumption on the untwisted curve would not suffice
+for this step.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Combine the exceptional points of Section 2 and this section, taking
+rational images only, into $T$. Take $D_0$ to be 60 times the maximum
+of one and the degrees of the retained components. All finite-locus
+operations are on explicit varieties in characteristic zero (factor,
+normalize, compute divisors and take finite inverse images). Let
+$B_0$ be the maximum of one and the sums of solutions in $T$.
+There are finitely many positive triples of bounded sum. The implication
+back to infinitude is Lemma~\ref{lem:move}.
+\end{proof}
+
+\section{Subpolynomial growth for zero Euler characteristic}
+A fixed genus-one normalization contributes at most
+$O((1+\log B)^{r/2})$ if it has a rational point and Jacobian rank $r$,
+by Mordell--Weil and the positive definite canonical height on the
+free part. Here and below heights for two fixed ample bundles on a
+curve bound each other up to multiplicative and additive constants,
+by taking a high enough power and subtracting the other bundle.
+The marked lines require more care because their lifts can vary with
+the seed.
+
+\begin{lem}\label{lem:fields}
+Fix an elliptic curve $E_0/K$ over a number field and an integer $b$.
+Suppose a set of points $R$ has $[K(R):\Q]\le b$,
+$\widehat h(R)\ll\log T$ and
+$|\operatorname{Disc} K(R)|\le T^{o(1)}$ uniformly as $T\to\infty$.
+Then there are at most $T^{o(1)}$ such points.
+\end{lem}
+\begin{proof}
+Fix an arbitrary integer $n\ge2$ and choose $W_R$ with $[n]W_R=R$.
+The extension $L_R=K(R,W_R)$ has degree at most $n^2$ over
+$K(R)$ and is unramified outside primes over $n$ and a fixed set
+of bad primes: the finite \'etale multiplication map on the good
+model can be pulled back along the integral section given by $R$.
+Thus $|\operatorname{Disc} L_R|\le T^{o_n(1)}$ for fixed $n$ by the
+tower formula. At the finitely many allowed rational primes local
+different exponents are bounded in bounded degree, e.g.\ by the usual
+bound $e-1+v(e)$ with valuation upstairs.
+
+There are $T^{o_n(1)}$ choices of the embedded pair
+$K(R)\subset L_R$. In fixed degree the number of fields of discriminant
+at most $D$ is polynomially bounded in $D$. Indeed Minkowski's
+successive minima give independent algebraic integers with conjugates
+$O_b(\sqrt{D})$ in degree at most $b$, since every nonzero integer
+has maximum conjugate at least one. A bounded integer combination
+separates the embeddings by avoiding finitely many hyperplanes,
+so counting minimal polynomials suffices. Apply this also with the
+degree bound $bn^2$.
+
+For a fixed field pair $(F,L)$ take the Galois closure of $L/F$.
+Partition the chosen $W_R$ by the list of $\sigma W_R-W_R\in E_0[n]$
+over its Galois group. The number of lists is bounded in terms of
+$n,b$ alone. Within each class subtract one representative $W_*$.
+Then $W_R-W_*\in E_0(F)$ and
+$\widehat h(W_R-W_*)\ll (\log T)/n^2$ with constant independent of $n$.
+The $x$-coordinates have degree at most $b$ and logarithmic height
+$\ll 1+(\log T)/n^2$ by comparison with the canonical height.
+Counting minimal polynomials of bounded degree and height gives at
+most $O(T^{c/n^2})$ differences for a constant $c$ independent of
+$n$. Each determines $R$ in its class. Letting the fixed $n$ be
+arbitrarily large proves the assertion.
+\end{proof}
+
+\begin{prop}\label{prop:para}
+Assume the marked-line case of (V). A genus-zero component with
+$\chi=0$ contributes $O_\eps(B^\eps)$ solutions.
+\end{prop}
+\begin{proof}
+Parametrize by $(u:v)$ in lowest terms, of height at most $T$.
+We can take $T\ll B^{1/d_C}$, where $d_C=\deg\nu^*\OO(1)$, by the
+height formula on $\PP^1$. Let $G(u,v)$ be the homogenization of
+$F$, scaled to integral coefficients. Use the same scaling on $E$.
+Away from finitely many primes, every positive valuation $k_p$ of
+$G(u,v)$ is at least $m$ by the local rule. Applying (V) on the
+line with the $s$ marks gives, outside finitely many points,
+\[
+ (s-2)\log H(u:v)\le \sum_{p\notin S,\ k_p>0}\log p
+            +\eta\log H(u:v)+O_\eta(1).
+\]
+Here $H$ is multiplicative height. Since $s-2=s/m$ and
+$|G(u,v)|\ll H(u:v)^s$, subtraction gives
+\[
+   \sum_{p\notin S,\ k_p>0}(k_p-m)\log p
+                \le m\eta\log T+O_\eta(1).
+\]
+In particular the product of primes outside $S$ where $m\nmid k_p$
+is $T^{o(1)}$, as $\eta$ is arbitrary. The finitely many exceptions
+for each $\eta$ can be absorbed in its constant.
+
+After adjoining a fixed algebraic origin on $E$, a lift $R$ lies
+over a fixed number field $K$ with an $m$-th root of $G(u,v)$
+adjoined, since $m\mid s$. This field has bounded degree and
+absolute discriminant $T^{o(1)}$: outside a fixed set including
+the primes over $m$, the extension is unramified when $m\mid k_p$
+by removing an $m$-th power and taking the root of a unit.
+Bound the other local exponents as in Lemma~\ref{lem:fields}.
+The canonical height on the fixed elliptic curve is
+$O(1+\log T)$ by the finite map to the line.
+Lemma~\ref{lem:fields} proves the assertion.
+\end{proof}
+
+\section{Counting on rational curves of positive Euler characteristic}
+We now work independently of (V), on one fixed rational component
+with $\chi>0$ and a solution lifting to its normalization. Write
+$n=\deg\nu^*\OO(1)$ and take four rational binary forms
+$A_i=\nu^*L_i$ of degree $n$ without a common zero. We prove
+\[
+  \#\{\text{solutions on the component with }d\le B\}
+                        \ll_{\eps,C} B^{2/15+\eps}. \tag{3}
+\]
+A line can be discarded. On its normalization the four sections
+have four simple zeros counted with repetition. To have $\chi>0$
+there can be at most two distinct zeros, each belonging to at most
+two forms. Each pair would be proportional. The relation
+$A_1+A_2+A_3-A_4=0$ would then cancel separately within each pair,
+impossible at a positive point. For $n\ge2$ every three sections are
+independent since any three target lines have independent equations
+and the image is not a line.
+
+\subsection{Parameter counts}
+Write the parameter height bound as $T\ll B^{1/n}$, as above.
+A rational mark of weight $m$ requires a nonzero integral linear
+form in $(u,v)$ of size $O(T)$ to be $m$-full outside a fixed set
+of primes. There are $O(T^{1/m})$ possible values. Indeed outside
+that set an $m$-full number can be written
+$x_m^m x_{m+1}^{m+1}\cdots x_{2m-1}^{2m-1}$ by reducing exponents
+modulo $m$. Count $x_m$ last and use convergence of the other sums.
+The exceptional primes contribute convergent geometric series.
+Thus one rational mark costs at most $O(T^{1+1/m})$ points,
+and two distinct rational marks give $O(T^{1/m+1/m'})$.
+
+A conjugate orbit of $f=2$ or $3$ marks of weight $m$ gives
+$O_\eps(T^{f/m+\eps})$. Use a primitive irreducible homogeneous
+polynomial of degree $f$ for the orbit. Its value has size
+$O(T^f)$ and is $m$-full away from fixed primes. Each nonzero value
+has $O_\eps(T^\eps)$ representations. Indeed up to a fixed factor
+it is the norm of an algebraic integer $a(u-\alpha v)$, for an
+appropriate integer $a$ and root $\alpha$ in a fixed degree-$f$ field.
+The number of possible ideals is bounded by a fixed power of the
+divisor function. For each ideal, all conjugates of the generators
+under consideration have modulus $O(T)$ and hence $\gg T^{1-f}$
+by the norm. Dirichlet's unit theorem gives only a power of
+$1+\log T$ choices.
+
+One refinement will be useful in degree seven. For a rational mark
+of weight 5 together with a conjugate pair of weight 2, the bound is
+\[
+                 O_\eps(T^{1/5+2/3+\eps}).                       \tag{4}
+\]
+After a fixed linear change and clearing denominators fix the
+linear value $x$ in $O(T^{1/5})$ ways. The quadratic value
+$A y^2+B'xy+C'x^2$ is
+$c b^3 z^2$ with $b$ signed squarefree, $c$ from a fixed finite set and $|b|\ll T^{2/3}$.
+For fixed $x,b,c$ use
+\[
+             (2Ay+B'x)^2-4A c b^3 z^2=(B'^2-4AC')x^2\ne0 .
+\]
+There are $O_\eps(T^\eps)$ representations in the box. In the split
+case factor into integers. Otherwise count ideals of the indicated
+norm in the quadratic field, uniformly bounded by a fixed power of
+the divisor function. Both conjugates have size $O(T)$ by the
+original quadratic value bound. The number of generators is
+$O(1+\log T)$ uniformly, since a real quadratic unit of modulus
+greater than one has modulus at least $(1+\sqrt5)/2$, and the roots
+of unity in quadratic fields have bounded order.
+
+\subsection{A short contact enumeration}
+For each section partition $n$ into the multiplicities of its zeros.
+The Wronskian of any three sections is the same up to sign, and has
+degree $3n-6$ as a section on $\PP^1$ (the derivative orders are
+$0,1,2$). It is nonzero in characteristic zero by independence.
+A single zero of order $a$ costs at least $(a-2)_+=\max(a-2,0)$
+in this divisor. Two zeros at the same point, of orders $a\le b$,
+cost at least $a+b-3+\mathbf1_{a=b}$. Indeed choose those sections
+and a unit section, subtracting a multiple to raise one of two equal
+orders. Three cannot vanish together. In particular summing just the
+single costs is always valid.
+
+Here is the complete small enumeration used below. A string lists the
+weights in decreasing order. The middle column counts pairs consisting
+of a sorted quadruple of partitions and a possible weight string,
+without testing for an actual identity.
+\[
+\begin{array}{crl}
+\toprule
+ n&\#&\text{profiles }(\chi>0)\\
+\midrule
+2,3,4&0&\text{none}\\
+5&4&332,\ 522,\ 532\\
+6&12&522,\ 532,\ 55\\
+7&25&332,\ 522,\ 53,\ 532,\ 55\\
+8&75&222,\ 322,\ 33,\ 332,\ 522,\ 53,\ 532,\ 55\\
+9&140&222,\ 322,\ 332,\ 522,\ 532\\
+10&523&\varnothing,\ 2,\ 22,\ 222,\ 3,\ 32,\ 322,\ 33,\ 332,\ 52,\ 522,\ 53,\ 532,\ 55\\
+\bottomrule
+\end{array}
+\]
+For reproducibility the following is the entire rule implemented
+in \texttt{census.py}.
+\begin{enumerate}
+\item Choose four unordered partitions of $n$ with repetition,
+keeping the section labels on individual parts. Charge the single
+cost of every part. Retain the parts below 5 for grouping.
+\item Split these short parts into at most three singletons or
+pairs, never pairing parts of the same section. For a pair replace
+its two single costs by the double cost above. Ignore any extra
+cost of coincidences involving a part at least five.
+\item Discard if the cost exceeds $3n-6$. For each group of minimum
+$a$ record the weight $\lceil5/a\rceil$. Retain the sorted string
+once per partition quadruple if $\sum(30-30/m)<60$.
+\end{enumerate}
+Every actual profile with $\chi>0$ survives. In degree five the
+string 522 requires partitions $(1,4),(2,3),(5),(5)$.
+In degree ten the empty string requires four copies of $(5,5)$.
+The singleton 2 requires three copies of $(5,5)$ and one of
+$(3,7),(4,6)$. We next exclude these three situations.
+
+\subsection{The exceptional configurations}
+\begin{lem}
+In degree five the profile 522 is impossible over $\Q$.
+\end{lem}
+\begin{proof}
+The simple and double zero must coincide, since a separate double
+zero would give weight 3. All marks are rational by their individual
+multiplicities in their sections. The two pure fifth powers have
+distinct roots away from this common point by the Wronskian budget
+(the single costs already sum to nine and a part five paired with
+a part of order at least two increases the cost, while the simple
+zero is already shared). Normalize them to $y+x,y-x$
+with common point $x=0$, so their signed contributions cancel there.
+Dividing the difference of fifth powers by $10x$ and matching
+the leading coefficient gives
+\[
+ y^4+2x^2y^2+x^4/5=(y+\alpha x)^4+\beta x(y+\gamma x)^3.
+\]
+The coefficients of $xy^3,x^3y$ give $\beta=-4\alpha$ and
+$\gamma^2=\alpha^2/3$, impossible for rational $\alpha\ne0$.
+Here $\beta\ne0$.
+\end{proof}
+
+\begin{lem}\label{lem:conic}
+The empty degree-ten profile is impossible over $\Q$.
+\end{lem}
+\begin{proof}
+This exclusion is also in \cite[Geometry]{jung}. We give a real
+argument avoiding enumeration of plane sections. Absorb the signed
+coefficients into real fifth roots. The four quadratics map the
+line to $\sum u_i^5=0$. They span dimension three: in dimension two
+one would have a linear dependence among four fifth powers of
+pairwise nonproportional linear forms, contrary to Vandermonde.
+Thus their image is a real smooth conic in a real plane
+$\sum\beta_i u_i=0$. If some $\beta_i=0$, eliminating a different
+coordinate gives $u_i^5=P_5(v,w)$. Over $\C(v/w)$ this binomial
+is irreducible or splits into linear factors since the exponent is
+prime. In the latter case the binary form is a fifth power or zero,
+so there is no conic component.
+
+Suppose all $\beta_i$ are nonzero. A singular point of the section
+has coordinates $u_i=\epsilon_i q_i$ after scaling, where
+$q_i^4=\beta_i$, $\epsilon_i^4=1$ and
+$\sum\epsilon_i b_i=0$ for $b_i=\beta_i q_i$. Count phases up to
+a common fourth root of unity. Every singularity is a node: the
+diagonal Hessian is nonsingular and its restriction to the plane
+of vectors has radical exactly the radial line, by the tangent
+equation. Hence the section is reduced and the conic meets the
+residual cubic in six distinct nodes.
+
+For any pair of indices fix one phase among the other two to one.
+Among six solutions two agree also on the other remaining phase.
+Subtracting the equations shows that the ratio of the two chosen
+$|b_i|$ is $1,\sqrt2$ or $1/\sqrt2$, by the chord lengths of the unit
+square. Moreover a ratio of two chords has argument a multiple of
+$\pi/2$ for equal lengths and an odd multiple of $\pi/4$ otherwise.
+Since $b_i^4=\beta_i^5$, equal signs of $\beta_i$ force equal
+magnitudes, opposite signs force the two unequal magnitudes.
+
+If all signs agree the plane is $\sum u_i=0$. Substitution gives
+three lines and the conic $x^2+y^2+z^2+xy+yz+zx=0$, with no real
+point. With signs split one versus three, normalize the three equal
+$b_i$ to one by common scaling and phases. The remaining entry is
+$1+i$ or $(1+i)/2$ up to phase. Neither can cancel three fourth
+roots of unity, by integrality and parity of the sum of real and
+imaginary parts. For two versus two normalize to $(1,1,1+i,1+i)$.
+There are exactly six nodes: setting $\epsilon_1=1$, the choices
+$\epsilon_2=-1,1,\pm i$ give respectively four, two, zero and zero.
+But the plane contains the line $u_1=-u_2,\ u_3=-u_4$. With a
+conic as well the three pieces of degrees $1,2,2$ would have at
+least eight distinct intersections since only nodes occur.
+\end{proof}
+
+\begin{lem}\label{lem:sextactic}
+The singleton 2 in degree ten is impossible over $\Q$.
+\end{lem}
+\begin{proof}
+Write the identity as three real fifth powers of quadratics against a
+form with roots of orders $(3,7)$ or $(4,6)$. The single costs
+saturate $3n-6$, so no two zeros coincide across sections. The two
+roots are real since they have different multiplicities. If the
+three quadratics span only two dimensions, a nonzero sum of their
+fifth powers has maximum root order four: a sum of three powers of
+nonproportional linear forms has order at most two by Vandermonde,
+and the induced map has degree at most two. Otherwise they embed
+the parameter line as a smooth conic in the plane of
+$U^5+V^5+W^5=0$. Its intersection consists of two real points off
+the coordinate lines, one with contact at least six.
+
+We recall the sextactic calculation (compare \cite{toft}).
+Rescale the three coordinates to put this point at $(1,1,1)$, so
+the Fermat equation becomes $uX^5-Y^5+(1-u)Z^5=0$ with $u\ne0,1$.
+In the chart $Z=1$, put $X=1+t$ and
+$y=Y=(1+u((1+t)^5-1))^{1/5}$. For a conic to vanish to order six,
+the determinant of rows $[t^j](y,ty,y^2)$ for $j=3,4,5$ must vanish,
+since $1,t,t^2$ supply the other columns. Direct expansion gives
+\[
+       \tfrac{24}{5} u^4(u-1)^4(u+1)(u-2)(2u-1).
+\]
+Thus two coefficients in the rescaled equation agree. By permuting
+and rescaling take $u=-1$. The determinant for rows $3,4,6$ is
+$-1152$, so contact is exactly six. The conic is unique by
+B\'ezout, hence invariant under exchange of the equal-coefficient
+coordinates. The sole remaining intersection point must be fixed
+by that exchange. With all coordinates nonzero it has those two
+coordinates equal. The only such real point on the curve is the
+original one, a contradiction.
+\end{proof}
+
+\subsection{Completion of the bound}
+We give details to account for nonsplit marks. For $n\le11$ an
+orbit of three marks requires profile 222, since the weights are
+equal and $\chi>0$. Each section meeting that orbit has at least
+three zeros of order at least three, with no room for any other
+zero (it would have to be unmarked). Thus $n=9$ and the pattern is
+$(3,3,3)$. At most one section has that divisor, and the remaining
+three cost $3(9-2)$ on their own. The total is at least
+$3+3\cdot7=24>21$. For $n\ge12$
+any nonempty profile gives $O_\eps(T^{3/2+\eps})$ by counting one
+orbit. The empty profile requires $4(n-4)\le3n-6$ if $n<15$,
+since each section then has at most two zeros, so is impossible
+for $11\le n\le14$. For $n\ge15$ the trivial $O(T^2)$ suffices.
+In degree eleven a single mark of weight two is impossible:
+even the section with a short part of order three or four has at
+most two parts, and the same cost contradiction applies.
+
+For $8\le n\le11$, two or more marks give $O_\eps(T^{1+\eps})$
+using either a pair of conjugates or two rational marks. With one
+mark we have $m\ge3$ by Lemma~\ref{lem:sextactic} and the preceding
+argument, so $O(T^{4/3})$ suffices for $n=10,11$. The table and
+Lemma~\ref{lem:conic} handle the empty cases.
+
+For $5\le n\le7$, profiles $332,532,53,55$ cost at most
+$O_\eps(T^{2/3+\eps})$ by using the two largest weights, including
+the possibility of conjugate marks. For 522 with rational marks
+use the weights 5 and 2, giving $O(T^{7/10})$ in degrees six and
+seven. In degree seven use (4) if the two marks of weight 2 are
+conjugate. In degree six the only way they can be conjugate is
+one section with pattern $(3,3)$, and no other meeting those two
+marks: another would be proportional. The others have either a
+single zero or pattern $(1,5)$ (only the weight-5 mark remains,
+and a part 2 or 3 or 4 cannot leave an unmarked remainder).
+The cost bound forces at least two $(1,5)$, and at most two may
+share their simple zero. Thus in suitable rational coordinates
+\[
+     x(\alpha M^5+\beta N^5)=Q^3-\gamma P^6 ,
+\]
+where $Q$ is irreducible quadratic and $M,N,P$ are linear.
+Here $P$ does not vanish at $x=0$ and $M,N$ are independent.
+Evaluation there makes $\gamma$ a rational cube. After scaling,
+the right side factors as $Q^3-(cP^2)^3$, so $Q-cP^2$ is divisible
+by $x$ and the remaining linear factor gives a rational zero of
+$\alpha M^5+\beta N^5$. But then the latter is a scaled difference
+of fifth powers of independent rational linear forms. Its unique
+rational root is simple. In fact the remaining quartic factor
+in the difference of cubes, $Q^2+cQP^2+c^2P^4$, must be the
+irreducible cyclotomic quartic in those linear forms. It factors into two quadratics
+over $\Q(\sqrt{-3})$, impossible since the fifth cyclotomic field
+has unique quadratic subfield $\Q(\sqrt5)$.
+This completes (3), since each exponent in $T$ is at most $2n/15$.
+
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+Sum (3) and the bounds of Section 4 over the finite list from
+Section 2. A profile with $\chi>0$ carrying
+a seed produces a rational family and a power lower bound by
+Lemma~\ref{lem:move}. If there is no rational family, every solution
+outside the finite exceptions is on a component with $\chi=0$,
+giving the subpolynomial bound. Infinitude then supplies an
+elliptic family by Theorem~\ref{th:main} and the asserted lower
+bound. These alternatives are disjoint.
+\end{proof}
+
+\section{What remains}
+It would suffice to find one family with a legal seed. For a proof
+of finiteness via this approach one must rule out such families on each of the finitely many computable
+components. The reduction does not bound the degree by
+a small integer. In particular, as soon as the rational degree
+reaches fifteen, the pattern of three order-five contacts in each
+of the four sections survives the elementary Wronskian test. A
+low-degree classification alone therefore does not complete the
+argument. The accompanying programs check the contact table and
+the determinant calculation independently of any numerical search.
+
+There are concrete lower bounds on the degree $D$ of the families
+in Definition~\ref{def:family}, independent of (V).
+On $\PP^1$ one has $D\ge15$. Indeed if the image lies in a line
+then three distinct fibers of the pencil have ramification at least
+$12D/5$ in total, impossible. There must be three, since two
+proportionality classes would force a vanishing proper subsum.
+Otherwise apply the same Wronskian estimate to the parameter forms
+directly, without assuming the map birational. For $D<10$ the four
+sections would each have at most one zero, and $4(D-2)>3D-6$
+for $D\ge5$. Degrees below five are immediate. For $10\le D<15$
+use Lemma~\ref{lem:conic} and the cost $4(D-4)$ above.
+For an elliptic source the companion note \emph{An obstruction to
+elliptic families} proves $D\ge11$. A second companion note,
+\emph{Euclidean contact profiles}, treats the two marked-line cases
+with $\chi=0$ through degree eight, including the arithmetic
+obstruction for the surviving sextic.
+
+\medskip
+\noindent\textbf{Provenance.}
+This manuscript was developed and checked with OpenAI GPT-6 in
+Codex, including separate adversarial review. This is an AI-assisted
+submission for external review. No human verification is claimed.
+
+\clearpage\begin{thebibliography}{99}
+\bibitem{ava} D. Abramovich and A. V\'arilly-Alvarado,
+\href{https://doi.org/10.5802/jtnb.1037}{Campana points, Vojta's conjecture, and level structures on semistable abelian varieties},
+J. Th\'eor. Nombres Bordeaux 30 (2018).
+\bibitem{bloom} T. F. Bloom,
+\href{https://www.erdosproblems.com/939}{Erd\H{o}s problem 939},
+accessed 23 December 2026.
+\bibitem{cohn} J. H. E. Cohn,
+\href{https://doi.org/10.1090/S0025-5718-98-00881-3}{A conjecture of Erd\H{o}s on 3-powerful numbers}, Math. Comp. 67 (1998), 439--440.
+\bibitem{erdos} P. Erd\H{o}s, Problems and results on number theoretic
+properties of consecutive integers and related questions, Proc. Fifth
+Manitoba Conference on Numerical Mathematics (1976), 25--44, p.~33.
+\bibitem{forum} K. Kitamura, S. Cambie and L. Price,
+\href{https://www.erdosproblems.com/forum/thread/939}{discussion of problem 939},
+May 2026.
+\bibitem{jung} J. Manji-Jung,
+\href{https://github.com/joaquimmj/erdos-939/blob/main/paper/erdos939.pdf}{On Erd\H{o}s problem 939: computations, identities and obstructions for sums of $r$-powerful numbers}, preprint, revised 8 December 2026.
+\bibitem{nitaj} A. Nitaj, \href{https://doi.org/10.1112/blms/27.4.317}{On a conjecture of Erd\H{o}s on 3-powerful numbers}, Bull. London Math. Soc. 27 (1995), 317--318.
+\bibitem{vojta} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{Vojta's conjecture and strong Bombieri--Lang}, preprint,
+11 December 2026, Theorem A.
+\bibitem{four} OpenAI, \href{https://github.com/openai/math/blob/main/lean/ComparatorChallenges/MinimalFourTermException.lean}{Minimal four-term exception}, formal statement, December 2026.
+\bibitem{beal} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}{Beal's conjecture and primes of order three}, preprint,
+14 December 2026.
+\bibitem{pakovich} F. Pakovich,
+\href{https://arxiv.org/abs/1904.10952}{Invariant curves for endomorphisms of $\mathbb P^1\times\mathbb P^1$}, Math. Ann. 385 (2023), 259--307.
+\bibitem{toft} N. P. A. Toft and T. K. Moe,
+\href{https://arxiv.org/abs/2412.16993}{The Fermat curves and arrangements of lines and conics}, arXiv:2412.16993.
+\end{thebibliography}
+\end{document}
