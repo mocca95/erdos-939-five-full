@@ -46,3 +46,9 @@ Agentes distintos de quienes elaboraron cada prueba efectuaron la revisión adve
 La cuestión original de finitud para r = 5 sigue abierta. El resultado efectivo da una lista computable de componentes, sin una cota de grados que se pueda explorar aquí. La existencia de una familia exige además una especialización racional que pase todos los controles locales. No se ha hallado tal especialización ni se han excluido todas las curvas de grado mayor. Este es el límite real de la reducción.
 
 El siguiente paso concreto es atacar en grado once las secciones de una curva elíptica con divisores 5P+6Q y 11R. Fijada la clase del haz, la suma 5P+6Q en la ley de grupo es constante. Parametrizar los pares por P=P₀+6T, Q=Q₀−5T y buscar las dependencias de cuatro secciones mediante menores, incluyendo las coincidencias de puntos. En género cero, el patrón (5,5,5) en las cuatro secciones de grado quince sobrevive al recuento necesario. Requiere una exclusión de otro tipo.
+
+## Publicación y envío
+
+El 23 de diciembre de 2026 se publicó la [versión de los tres manuscritos y los programas sometida a revisión](https://github.com/mocca95/erdos-939-five-full/tree/cab90756a9e764297715d1f08f325c7b104ab4f8). Se comprobó que los tres PDF descargados sin autenticación coinciden byte por byte con los originales. Se ejecutaron los programas y se compararon sus salidas. Las pruebas ocupan 23 páginas en total.
+
+[Erdős Problem a Day](https://erdosproblemaday.com/submit) confirmó la recepción del envío sobre el 939 en la categoría de resultado parcial, firmado por Tony Montero Canete. Se incluyeron el enlace a la versión exacta, los tres PDF, el alcance condicional de la cota global y la declaración de uso de IA. El dictamen está pendiente y se ha solicitado solo por correo. La publicación de los trabajos y del código se realizó en GitHub. No duplicar el envío.
